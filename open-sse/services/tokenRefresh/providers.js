@@ -4,6 +4,7 @@ import { proxyAwareFetch } from "../../utils/proxyFetch.js";
 import { dedupRefresh } from "./dedup.js";
 import { buildExternalIdpRefreshParams } from "../../../src/lib/oauth/kiroExternalIdp.js";
 import { getJwtExpiresInSeconds } from "../../../src/lib/oauth/providerHelpers.js";
+import { buildKiroIdentityHeaders } from "../../shared/kiroIdentity.js";
 
 // CodeBuddy omits expires_in on both grant types; derive it from the JWT exp so
 // the persisted expiresAt is real and proactive refresh stops being blind.
@@ -435,7 +436,7 @@ export async function refreshKiroToken(refreshToken, providerSpecificData, log, 
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
-      "User-Agent": "kiro-cli/1.0.0",
+      ...buildKiroIdentityHeaders({ refreshToken }),
     },
     body: JSON.stringify({
       refreshToken: refreshToken,
