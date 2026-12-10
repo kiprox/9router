@@ -363,10 +363,16 @@ button {
 button:not(:disabled),
 a,
 label,
+summary,
 select,
 th[onclick],
 tr[onclick] {
   cursor: pointer !important;
+}
+
+button:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
 }
 
 /* Ensure clickable table headers show pointer cursor */

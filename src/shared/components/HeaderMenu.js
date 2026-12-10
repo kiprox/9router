@@ -4,24 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import { useTheme } from "@/shared/hooks/useTheme";
 import ChangelogModal from "./ChangelogModal";
-import NineRemotePromoModal from "./NineRemotePromoModal";
-import LanguageSwitcher from "./LanguageSwitcher";
 import { ConfirmModal } from "./Modal";
-import { LOCALE_COOKIE, normalizeLocale } from "@/i18n/config";
-
-const LOCALE_INFO = {
-  "en": { name: "English", flag: "🇺🇸" },
-  "id": { name: "Indonesia", flag: "🇮🇩" },
-};
-
-function getLocaleFromCookie() {
-  if (typeof document === "undefined") return "en";
-  const cookie = document.cookie
-    .split(";")
-    .find((c) => c.trim().startsWith(`${LOCALE_COOKIE}=`));
-  const value = cookie ? decodeURIComponent(cookie.split("=")[1]) : "en";
-  return normalizeLocale(value);
-}
 
 function MenuItem({ icon, label, onClick, trailing, danger }) {
   return (
@@ -53,10 +36,6 @@ MenuItem.propTypes = {
 export default function HeaderMenu({ onLogout }) {
   const [isOpen, setIsOpen] = useState(false);
   const [changelogOpen, setChangelogOpen] = useState(false);
-  const [remoteOpen, setRemoteOpen] = useState(false);
-
-  const [langOpen, setLangOpen] = useState(false);
-  const [locale, setLocale] = useState("en");
   const [shutdownOpen, setShutdownOpen] = useState(false);
   const [isShuttingDown, setIsShuttingDown] = useState(false);
   const { toggleTheme, isDark } = useTheme();

@@ -157,7 +157,10 @@ function runInstall() {
   const child = spawn(cmd, args, {
     stdio: ["ignore", "pipe", "pipe"],
     windowsHide: true,
-    shell: false,
+    // npm.cmd needs a shell on Windows (Node rejects .cmd spawns without one);
+    // safePackageName is validated to [a-zA-Z0-9@/_-] above, so no shell
+    // metacharacters can reach the command line.
+    shell: isWin,
   });
 
   child.stdout.on("data", (buf) => {

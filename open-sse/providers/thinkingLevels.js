@@ -81,6 +81,9 @@ const PATTERN_THINKING = [
   // the 2026-09-30 snapshot (see capabilities.js).
   { provider: "codebuddy-intl", pattern: "deepseek-v4-pro",     levels: ["low", "high", "xhigh"] },
   { provider: "codebuddy-intl", pattern: "deepseek-v4.1-flash", levels: ["low", "high", "max"] },
+  // Safety net from upstream for future dotless intl ids (e.g. deepseek-v4-turbo);
+  // must stay below the exact rows above so v4.1-flash keeps low|high|max.
+  { provider: "codebuddy-intl", pattern: "deepseek-v4*", levels: ["low", "high", "xhigh"] },
   // OpenCode Zen free tier (oc / ocz) — the free id of the same v4.1-flash model
   // publishes low|high|max as well, and unlike DeepSeek's own API the upstream
   // forwards the level verbatim (no low→high collapse). The generic
