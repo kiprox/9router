@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Card, Button } from "@/shared/components";
 import { useCopyToClipboard } from "@/shared/hooks/useCopyToClipboard";
 import { useNotificationStore } from "@/store/notificationStore";
+import { useTheme } from "@/shared/hooks/useTheme";
 import dynamic from "next/dynamic";
 import { MONACO_VS_PATH } from "@/shared/constants/monaco";
 
@@ -36,6 +37,7 @@ const EDITOR_OPTIONS = {
 };
 
 export default function TranslatorPage() {
+  const { isDark } = useTheme();
   const [contents, setContents] = useState({});
   const [expanded, setExpanded] = useState({ 1: true });
   const [loading, setLoading] = useState({});
@@ -248,18 +250,18 @@ export default function TranslatorPage() {
             <div className="p-4 space-y-3">
               {/* Step header */}
               <div className="flex items-center justify-between">
-                <button onClick={() => toggle(step.id)} className="flex items-center gap-2 flex-1 text-left group">
+                <button type="button" aria-expanded={isExpanded} onClick={() => toggle(step.id)} className="flex items-center gap-2 flex-1 text-left group">
                   <span className="material-symbols-outlined text-[20px] text-text-muted group-hover:text-primary transition-colors">
                     {isExpanded ? "expand_more" : "chevron_right"}
                   </span>
-                  <span className="text-xs font-mono text-text-muted/60 w-4">{step.id}</span>
+                  <span className="text-xs font-mono text-text-muted w-4">{step.id}</span>
                   <h3 className="text-sm font-semibold text-text-main">{step.label}</h3>
-                  <span className="text-xs text-text-muted/60 font-mono">{step.file}</span>
-                  {content && <span className="text-xs text-green-500">({content.length} chars)</span>}
+                  <span className="text-xs text-text-muted font-mono">{step.file}</span>
+                  {content && <span className="text-xs text-green-600 dark:text-green-400">({content.length} chars)</span>}
                 </button>
                 {!isExpanded && (
                   <div className="flex gap-1 shrink-0">
-                    <Button size="sm" variant="ghost" icon="folder_open" loading={loading[`load-${step.id}`]} onClick={() => handleLoad(step.id)} />
+                    <Button size="sm" variant="ghost" icon="folder_open" aria-label={`Load ${step.label}`} loading={loading[`load-${step.id}`]} onClick={() => handleLoad(step.id)} />
                     {action}
                   </div>
                 )}
@@ -277,7 +279,7 @@ export default function TranslatorPage() {
                         setContent(step.id, v || "");
                         if (step.id === 1) detectMeta(v || "");
                       }}
-                      theme="vs-dark"
+                      theme={isDark ? "vs-dark" : "vs"}
                       options={EDITOR_OPTIONS}
                     />
                   </div>
@@ -301,7 +303,7 @@ function MetaBadge({ label, value, color }) {
   const colors = {
     blue: "bg-blue-500/10 text-blue-500",
     orange: "bg-orange-500/10 text-orange-500",
-    green: "bg-green-500/10 text-green-500",
+    green: "bg-green-500/10 text-green-600 dark:text-green-400",
     purple: "bg-purple-500/10 text-purple-500",
   };
   return (

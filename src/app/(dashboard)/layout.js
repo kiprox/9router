@@ -1,4 +1,4 @@
-import { DashboardLayout } from "@/shared/components";
+import DashboardLayout from "@/shared/components/layouts/DashboardLayout";
 
 // Dashboard pages are auth-gated and embed build-time data (e.g. APP_CONFIG
 // version). Without this they are prerendered static with
