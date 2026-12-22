@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-ARG NODE_IMAGE=node:22.23.4-alpine
+ARG NODE_IMAGE=node:22.24.0-alpine
 # CN mirror by default (fork build host); override with --build-arg ALPINE_MIRROR=...
 ARG ALPINE_MIRROR=mirrors.aliyun.com
 ARG NPM_REGISTRY=https://registry.npmjs.org/
