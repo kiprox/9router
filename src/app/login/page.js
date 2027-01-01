@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Card from "@/shared/components/Card";
 import Button from "@/shared/components/Button";
 import Input from "@/shared/components/Input";
+import LanguageSwitcher from "@/shared/components/LanguageSwitcher";
 
 // Same rationale as the dashboard layout: a prerendered login page ships
 // build-specific chunk names with `cache-control: s-maxage=31536000`, so any
@@ -264,6 +265,7 @@ export default function LoginPage() {
           </div>
           )}
         </Card>
+        <LanguageSwitcher className="mt-4 flex justify-center" />
       </div>
     </div>
   );
